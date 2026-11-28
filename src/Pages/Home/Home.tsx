@@ -3,6 +3,7 @@ import FeaturedProjectsSection from "../../Components/FeaturedProjectsSection/Fe
 import HeroSection from "../../Components/HeroSection/HeroSection";
 import SkillsSection from "../../Components/SkillsSection/SkillsSection";
 import EducationSection from "../../Components/EducationSection/EducationSection";
+import DeveloperTerminal from "../../Components/DeveloperTerminal/DeveloperTerminal";
 import WorkSection from "../../Components/WorkSection/WorkSection";
 import SEO from "../../Components/SEO/SEO";
 import { useTranslation } from "react-i18next";
@@ -25,6 +26,7 @@ export default function Home() {
       {/* <ExperienceSection /> */}
       <FeaturedProjectsSection />
       <EducationSection />
+      <DeveloperTerminal />
       <WorkSection />
     </div>
   );

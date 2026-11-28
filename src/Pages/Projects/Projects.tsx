@@ -18,6 +18,7 @@ import ProjectModal from "../../Components/ProjectModal/ProjectModal";
 import { useTranslation } from "react-i18next";
 import { localizeProject } from "../../i18n/localizeProject";
 import SEO from "../../Components/SEO/SEO";
+import ProjectCard3D from "../../Components/ProjectCard/ProjectCard3D";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -251,118 +252,121 @@ export default function Projects() {
         {visibleProjects.map((project) => {
           const localized = localizeProject(project, t);
           return (
-          <article
-            key={project.id}
-            className="project-card-item group relative flex flex-col overflow-hidden rounded-[22px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#121212] shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-[0_16px_36px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] dark:hover:border-neutral-700 dark:hover:shadow-[0_16px_36px_rgba(0,0,0,0.6)]">
-            {/* About-style subtle grid overlay */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-[0.025] dark:opacity-[0.04]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px)",
-                backgroundSize: "40px 40px",
-              }}
-            />
+            <ProjectCard3D
+              key={project.id}
+              className="project-card-item h-full">
+              <article
+                className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#121212] shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:border-neutral-300 hover:shadow-[0_16px_36px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] dark:hover:border-neutral-700 dark:hover:shadow-[0_16px_36px_rgba(0,0,0,0.6)]">
+                {/* About-style subtle grid overlay */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-[0.025] dark:opacity-[0.04]"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px)",
+                    backgroundSize: "40px 40px",
+                  }}
+                />
 
-            {/* Project Image Showcase with Badge */}
-            <div
-              onClick={() => setActiveModalProject(project)}
-              className="relative aspect-16/10 w-full cursor-pointer overflow-hidden border-b border-neutral-100 bg-neutral-100 dark:border-neutral-800/80 dark:bg-[#181818]">
-              <img
-                src={project.image}
-                alt={`${localized.name} preview`}
-                loading="lazy"
-                decoding="async"
-                className="size-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-              />
-
-              {/* Status / Category Badge on Top-Left */}
-              <div className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#111111] shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-black/80 dark:text-[#F5F5F5]">
-                <Sparkles className="size-3 text-amber-500" aria-hidden="true" />
-                <span>{localized.badge}</span>
-              </div>
-
-              {/* Subtle hover gradient indicator */}
-              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            </div>
-
-            {/* Card Content Area */}
-            <div className="relative z-10 flex flex-1 flex-col p-5 sm:p-6">
-              {/* Category label */}
-              <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
-                {localized.category}
-              </span>
-
-              {/* Project title */}
-              <h3
-                onClick={() => setActiveModalProject(project)}
-                className="mt-1 cursor-pointer font-[Bebas_Neue] text-2xl uppercase tracking-wide text-[#111111] transition-colors hover:text-neutral-600 dark:text-[#F5F5F5] dark:hover:text-neutral-300 sm:text-[26px]">
-                {localized.name}
-              </h3>
-
-              {/* Description */}
-              <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                {localized.description}
-              </p>
-
-              {/* Technologies tags */}
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {project.technologies.slice(0, 4).map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-neutral-200/90 bg-neutral-50 px-2.5 py-0.5 text-[11px] font-medium text-neutral-600 dark:border-neutral-800 dark:bg-[#1a1a1a] dark:text-neutral-300">
-                    {tech}
-                  </span>
-                ))}
-                {project.technologies.length > 4 && (
-                  <span className="rounded-full border border-transparent bg-neutral-100 px-2 py-0.5 font-geist-mono text-[10px] font-bold text-neutral-500 dark:bg-[#222222] dark:text-neutral-400">
-                    +{formatNumber(project.technologies.length - 4)}
-                  </span>
-                )}
-              </div>
-
-              {/* Action row at bottom */}
-              <div className="mt-5 flex items-center justify-between border-t border-neutral-100 pt-4 dark:border-neutral-800/80">
-                <button
-                  type="button"
+                {/* Project Image Showcase with Badge */}
+                <div
                   onClick={() => setActiveModalProject(project)}
-                  className="inline-flex items-center gap-1.5 font-[Bebas_Neue] text-base tracking-wide text-[#111111] transition-colors hover:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] dark:text-[#F5F5F5] dark:hover:text-neutral-300 dark:focus-visible:outline-white sm:text-lg">
-                  {t("projectsPage.viewDetails")}
-                  <ArrowRight
-                    className="size-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
-                    aria-hidden="true"
+                  className="relative aspect-16/10 w-full cursor-pointer overflow-hidden border-b border-neutral-100 bg-neutral-100 dark:border-neutral-800/80 dark:bg-[#181818]">
+                  <img
+                    src={project.image}
+                    alt={`${localized.name} preview`}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                   />
-                </button>
 
-                {/* Direct quick action links */}
-                <div className="flex items-center gap-1.5">
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={t("projectsPage.liveLabel", { name: localized.name })}
-                      title={t("projectsPage.liveDemo")}
-                      className="grid size-8 place-items-center rounded-full border border-neutral-200/90 bg-white text-neutral-600 transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white dark:border-neutral-800 dark:bg-[#181818] dark:text-neutral-300 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#111111]">
-                      <ExternalLink className="size-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={t("projectsPage.githubLabel", { name: localized.name })}
-                      title={t("projectsPage.source")}
-                      className="grid size-8 place-items-center rounded-full border border-neutral-200/90 bg-white text-neutral-600 transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white dark:border-neutral-800 dark:bg-[#181818] dark:text-neutral-300 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#111111]">
-                      <FaGithub className="size-3.5" aria-hidden="true" />
-                    </a>
-                  )}
+                  {/* Status / Category Badge on Top-Left */}
+                  <div className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#111111] shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-black/80 dark:text-[#F5F5F5]">
+                    <Sparkles className="size-3 text-amber-500" aria-hidden="true" />
+                    <span>{localized.badge}</span>
+                  </div>
+
+                  {/* Subtle hover gradient indicator */}
+                  <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>
-              </div>
-            </div>
-          </article>
+
+                {/* Card Content Area */}
+                <div className="relative z-10 flex flex-1 flex-col p-5 sm:p-6">
+                  {/* Category label */}
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+                    {localized.category}
+                  </span>
+
+                  {/* Project title */}
+                  <h3
+                    onClick={() => setActiveModalProject(project)}
+                    className="mt-1 cursor-pointer font-[Bebas_Neue] text-2xl uppercase tracking-wide text-[#111111] transition-colors hover:text-neutral-600 dark:text-[#F5F5F5] dark:hover:text-neutral-300 sm:text-[26px]">
+                    {localized.name}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                    {localized.description}
+                  </p>
+
+                  {/* Technologies tags */}
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.technologies.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-neutral-200/90 bg-neutral-50 px-2.5 py-0.5 text-[11px] font-medium text-neutral-600 dark:border-neutral-800 dark:bg-[#1a1a1a] dark:text-neutral-300">
+                        {tech}
+                      </span>
+                    ))}
+                    {project.technologies.length > 4 && (
+                      <span className="rounded-full border border-transparent bg-neutral-100 px-2 py-0.5 font-geist-mono text-[10px] font-bold text-neutral-500 dark:bg-[#222222] dark:text-neutral-400">
+                        +{formatNumber(project.technologies.length - 4)}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Action row at bottom */}
+                  <div className="mt-5 flex items-center justify-between border-t border-neutral-100 pt-4 dark:border-neutral-800/80">
+                    <button
+                      type="button"
+                      onClick={() => setActiveModalProject(project)}
+                      className="inline-flex items-center gap-1.5 font-[Bebas_Neue] text-base tracking-wide text-[#111111] transition-colors hover:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] dark:text-[#F5F5F5] dark:hover:text-neutral-300 dark:focus-visible:outline-white sm:text-lg">
+                      {t("projectsPage.viewDetails")}
+                      <ArrowRight
+                        className="size-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {/* Direct quick action links */}
+                    <div className="flex items-center gap-1.5">
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={t("projectsPage.liveLabel", { name: localized.name })}
+                          title={t("projectsPage.liveDemo")}
+                          className="grid size-8 place-items-center rounded-full border border-neutral-200/90 bg-white text-neutral-600 transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white dark:border-neutral-800 dark:bg-[#181818] dark:text-neutral-300 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#111111]">
+                          <ExternalLink className="size-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={t("projectsPage.githubLabel", { name: localized.name })}
+                          title={t("projectsPage.source")}
+                          className="grid size-8 place-items-center rounded-full border border-neutral-200/90 bg-white text-neutral-600 transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white dark:border-neutral-800 dark:bg-[#181818] dark:text-neutral-300 dark:hover:border-white dark:hover:bg-white dark:hover:text-[#111111]">
+                          <FaGithub className="size-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </ProjectCard3D>
           );
         })}
       </main>

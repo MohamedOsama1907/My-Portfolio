@@ -4,6 +4,7 @@ import { localizeProject } from "../../i18n/localizeProject";
 import { ExternalLink, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import type { ProjectItem } from "../../data/projectsData";
+import { getLenis } from "../../hooks/useSmoothScroll";
 
 export type ProjectModalProps = {
   project: ProjectItem | null;
@@ -29,9 +30,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    const lenis = getLenis();
+    lenis?.stop();
+
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = originalOverflow;
+      lenis?.start();
     };
   }, [project, onClose]);
 
@@ -44,13 +49,17 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       aria-modal="true"
       aria-labelledby={modalTitleId}
       aria-describedby={modalDescriptionId}
+      data-lenis-prevent
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
         }
       }}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 sm:p-6 backdrop-blur-sm transition-opacity duration-200">
-      <div className="custom-scrollbar overscroll-contain relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[24px] border border-neutral-200 bg-white shadow-2xl dark:border-neutral-800 dark:bg-[#121212]">
+      <div
+        data-lenis-prevent
+        onWheel={(e) => e.stopPropagation()}
+        className="custom-scrollbar overscroll-contain relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[24px] border border-neutral-200 bg-white shadow-2xl dark:border-neutral-800 dark:bg-[#121212]">
         {/* Subtle grid pattern overlay */}
         <div
           aria-hidden="true"
